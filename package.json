@@ -1,0 +1,17 @@
+{
+  "name": "schema-viz-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server that renders a DBML database schema as an interactive dbdiagram.io-style diagram in the browser.",
+  "bin": {
+    "schema-viz-mcp": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "demo": "node scripts/demo.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}
