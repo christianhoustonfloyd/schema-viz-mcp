@@ -62,3 +62,15 @@ npm run demo        # parses schema.dbml, serves it, opens the browser
 
 These must live in `~/.claude/commands/` to work — this folder is the backup / source of truth.
 Install with: `cp commands/*.md ~/.claude/commands/`
+
+## Tabbed dashboard (optional)
+
+Pass a `context` object to `display_schema` to turn the diagram into a multi-tab dashboard:
+
+- **Schema** — the ER diagram (always present).
+- **Infrastructure** — cards of `{ title, rows: [[label, value]] }`: database, auth, hosting,
+  env var *names* (never values), MCPs. Reproducible from a project's files.
+- **How it was built** — `buildSteps: [{ phase, items: [{ what, why }] }]`, a step-by-step story.
+
+With no `context`, only the Schema tab shows (backward compatible). The `/xray` command assembles
+this context automatically from the project.
